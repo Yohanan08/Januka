@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Januka - Yeshúa la Torá Viviente - Ministerio Judío Mesiánico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .menorah-icon {
+            font-size: 60px;
+            color: #d4af37;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header h1 {
+            color: #1a3a52;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #4a6b7c;
+            font-size: 1.2em;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .study-card {
+            background: linear-gradient(145deg, #e8f0f5, #d1dfe8);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #4a7c9c;
+        }
+
+        .study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .study-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #4a7c9c;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .study-header:hover {
+            background: rgba(74, 124, 156, 0.1);
+            margin: -5px -10px 15px -10px;
+            padding: 5px 10px 12px 10px;
+            border-radius: 8px;
+        }
+
+        .study-number {
+            background: #4a7c9c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .study-title {
+            color: #1a3a52;
+            font-size: 1.3em;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .toggle-arrow {
+            color: #4a7c9c;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-arrow.expanded {
+            transform: rotate(180deg);
+        }
+
+        .study-content {
+            color: #2c4a5c;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-bottom 0.4s ease;
+        }
+
+        .study-content.expanded {
+            max-height: none;
+            margin-bottom: 20px;
+        }
+
+        .collapse-btn {
+            display: none;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            background: #4a7c9c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .collapse-btn:hover {
+            background: #3a5c7c;
+        }
+
+        .collapse-btn.expanded {
+            display: block;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .share-buttons.expanded {
+            max-height: none;
+        }
+
+        .share-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            color: white;
+            text-decoration: none;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-btn i {
+            font-size: 1.1em;
+        }
+
+        .btn-facebook { background: #1877f2; }
+        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-tiktok { background: #000000; }
+        .btn-whatsapp { background: #25d366; }
+        .btn-telegram { background: #0088cc; }
+        .btn-copy { background: #5a7a8f; }
+
+        .btn-copy.copied {
+            background: #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .menorah-icon {
+                font-size: 45px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            max-width: 1400px;
+            margin: 40px auto 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .footer-title {
+            color: #1a3a52;
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .scripture {
+            background: linear-gradient(145deg, #e8f0f5, #d1dfe8);
+            border-left: 5px solid #d4af37;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .scripture-reference {
+            color: #4a7c9c;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+
+        .scripture-text {
+            color: #2c4a5c;
+            font-size: 1.05em;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .scripture-references {
+            color: #5a7a8f;
+            font-size: 0.95em;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-title {
+                font-size: 1.2em;
+            }
+
+            .scripture-text {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="menorah-icon">🕎</div>
+            <h1>Januka</h1>
+        </div>
+        <div class="subtitle">Yeshúa la Torá Viviente - Ministerio Judío Mesiánico</div>
+    </div>
+
+    <div class="container" id="studiesContainer"></div>
+
+    <div class="footer">
+        <div class="footer-title">Yeshúa la Torá Viviente - Ministerio Judío Mesiánico</div>
+        <div class="scripture">
+            <div class="scripture-reference">Jn-Yojanan 8:12</div>
+            <div class="scripture-text">
+                [12] Yeshúa יֵשׁוּעַ les habló de nuevo: Ena Na אנא אנא Yo Soy (el Elohím Viviente), La Luz del mundo; 
+                El que me sigue no andará en tinieblas, sino que encontrará la luz de la vida".
+            </div>
+            <div class="scripture-references">Dan 2:22; Is 9:2</div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">¡Texto copiado al portapapeles!</div>
+
+    <script>
+        const estudios = [
+            {
+                titulo: "📖 Janucá: La Dedicación del Altar y el Mashíaj",
+                contenido: "Janucá (Hanukkah), la Fiesta de la Dedicación, conmemora la victoria de los Macabeos sobre los griegos y la rededicación del Templo de Adonai en Jerusalén. Si bien los libros, su relato histórico es fundamental para entender esta festividad, la cual subraya un principio eterno de la Torá y los Profetas: la santidad del lugar de adoración a יְהוָה.\n\nEl Relato de la Dedicación en los Macabeos\n\nEl relato histórico, particularmente en el libro de 1 Macabeos, describe cómo, después de tres años de profanación por Antíoco IV Epífanes (quien erigió un altar pagano sobre el Altar del Holocausto), el 25 de Kislev del año 164 A.M. (antes del Mashíaj), Judá Macabeo y sus hermanos limpiaron el Santuario y dedicaron un nuevo Altar de Holocausto.\n\n• Según 1 Macabeos 4:42-59, después de purificar el Templo y construir un nuevo altar de piedras sin labrar, la dedicación se celebró con gozo durante ocho días, con ofrendas de holocausto, sacrificios de paz, música y canto.\n\n• El acto central fue la restauración de la adoración pura, reemplazando el altar profanado que había sido utilizado para sacrificios a Zeus. Esta rededicación estableció la continuidad del Pacto y la Ley.\n\n________________________________________\n\nLa Importancia de la Dedicación del Altar en el Tanaj\n\nLa Torá, los Profetas y los Escritos del Tanaj enfatizan repetidamente la santidad del Altar y la importancia de su dedicación. El Altar es el lugar donde se realiza la Expiación y se establece la comunión entre Adonai e Israel.\n\n1. La Torá: La Primera Dedicación\n\nEl principio de la dedicación se establece en la construcción del Tabernáculo (Mishkán).\n\n• Éxodo 29:36-37 establece el proceso para la consagración del Altar, que debía ser ungido para ser santísimo: \"Y sacrificarás cada día un novillo como sacrificio por el pecado, para hacer expiación; y purificarás el altar, al ofrecer el sacrificio por él, y lo ungirás para santificarlo. Siete días harás expiación por el altar y lo santificarás; y será un altar santísimo; cualquiera que toque el altar será santificado.\"\n\n• Esta instrucción subraya que la santidad no es inherente a la materia, sino que proviene del acto de dedicación y expiación ordenado por יְהוָה.\n\n2. Los Profetas: El Llamado a la Pureza del Corazón\n\nLos Profetas conectan la dedicación física del Altar con la pureza espiritual del pueblo.\n\n• Ezequiel 43:18-27 describe la dedicación del Altar en la visión del nuevo Templo, reiterando las ofrendas de expiación durante siete días para santificarlo. Esta visión profética no solo mira hacia un templo futuro, sino que también sirve como recordatorio de que la adoración futura será en perfecta alineación con la Torá, un principio violado por los profanadores de Janucá.\n\n________________________________________\n\n📜 El Cumplimiento Profético en Yeshúa HaMashíaj (Brit Hadashah)\n\nLa Fiesta de Janucá apunta directamente a Yeshúa HaMashíaj como el cumplimiento final de la dedicación del Templo y el Altar. Él es el verdadero Templo y el Altar definitivo de la expiación.\n\nEl Mesías en la Fiesta de la Dedicación\n\nEl Brit Hadashah nos muestra a Yeshúa celebrando la fiesta, lo que valida su importancia profética.\n\n• Juan 10:22-23 (Peshita): \"Y en Yerushaláyim se celebraba la fiesta de la dedicación, y era invierno. Y Yeshúa estaba andando en el Templo, en el pórtico de Shelomo.\"\n\no Explicación: El hecho de que Yeshúa participara en Janucá (la Fiesta de la Dedicación) en el Templo, conocido como Beit HaMikdash, subraya la validez de la conmemoración y la conexión con su propia dedicación. En este contexto, se revela a Sí mismo como el Mashíaj, la luz del mundo (Juan 8:12) que ha venido a restaurar la adoración y a dedicar a Sí mismo como ofrenda.\n\nEl Altar y el Cuerpo del Mashíaj\n\nLa expiación y dedicación del Altar encuentran su consumación en el sacrificio de Yeshúa.\n\n• Hebreos 13:10 (Peshita): \"Tenemos un Altar del cual no tienen derecho a comer los que ministran en el Tabernáculo.\"\n\no Explicación: El Altar que ofrece Yeshúa es su propio cuerpo y su sacrificio único, que dedica a los creyentes a un servicio puro y perpetuo a יְהוָה. Así como el Altar en Janucá fue rededicado y limpiado, el Mashíaj purifica nuestros corazones, que son el Templo del Ruach HaKodesh, de toda profanación (1 Corintios 6:19). Él es el \"Altar Santísimo\" (Éxodo 29:37) que santifica a quien se acerca a Él por medio de la fe obediente.\n\nEl verdadero significado de Janucá, por lo tanto, no es solo el milagro del aceite o la victoria militar, sino la restauración del servicio a יְהוָה a través de la dedicación del Altar, un acto que halla su plenitud en la dedicación de Yeshúa HaMashíaj como nuestro sumo sacerdote, ofrenda y Altar.\n\n🙏 Oración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\n\nEsta oración se centra en el principio de la dedicación y purificación del Altar, trasladando su significado físico (el Templo de Jerusalén) a la dedicación espiritual de nuestro corazón como el Templo y Altar personal a יְהוָה, que es posible solo a través de Yeshúa HaMashíaj.\n\n________________________________________\n\nBaruj Atah יְהוָה (Bendito eres Tú, יְהוָה).\n\nAdonai, Rey del Universo, te damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la Dedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre nuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio y la purificación del Altar.\n\nAsí como instruiste a Moshé a consagrar el primer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para rededicar el Altar profanado, Te pedimos:\n\n1. Dedica Nuestro Altar Interior: Purifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el Templo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\" que hemos permitido: los ídolos de este mundo, las tradiciones de hombres que anulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en nuestras acciones.\n\n• Líbranos de toda influencia helenista, de la asimilación que busca diluir Tu Palabra.\n\n• Restáuranos, como dice Tu Torá: \"Siete días harás expiación por el altar y lo santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n• Que cada pensamiento y cada acción sean un sacrificio aceptable, encendido por el fuego de Tu amor y Tu Ley.\n\n2. Proclama a Yeshúa, Nuestro Sumo Sacerdote y Altar: Sabemos que la verdadera y eterna dedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo de Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar definitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n• Que nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n• Te damos gracias, יְהוָה, porque en Yeshúa hallamos la Expiación perfecta, la purificación total que el Altar de bronce solo simbolizaba.\n\n3. Sé la Luz que Permanece (La Menoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca se apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia arda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach HaKodesh.\n\n• Haz de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה, eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el cumplimiento de toda profecía.\n\nRededicamos nuestras vidas, nuestros hogares y nuestros ministerios a Tu Nombre Kadosh, יְהוָה, en obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\n\nBaruj Atah יְהוָה, Mekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה, que Santificas al Pueblo de Israel).\n\nB'shem Yeshúa HaMashíaj, Amén.\n\n________________________________________\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj:\nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "📖 La Transformación de Janucá: Del Hito Histórico al Milagro del Aceite",
+                contenido: "⏳ La Transformación de Janucá: Del Hito Histórico al Milagro del Aceite\n\nLa Fiesta de Janucá, tal como se celebra hoy en el judaísmo rabínico, ha sufrido una evolución histórica y doctrinal que ha desplazado el énfasis original en el milagro de la victoria militar y la rededicación del Altar, hacia el milagro del aceite narrado en el Talmud.\n\nEl Hito Histórico Genuino\n\nLa fuente más antigua y fidedigna sobre Janucá es el libro de 1 Macabeos. La esencia de la fiesta, como se estableció en el 164 A.M., fue:\n\n1. Victoria de la Guerra de יְהוָה: La milagrosa liberación de Israel de las manos del imperio helenista, que había profanado el Templo y prohibido el cumplimiento de la Torá.\n\n2. Rededicación del Altar: La limpieza, purificación y consagración de un nuevo Altar para el Holocausto, como se describe en 1 Macabeos 4:52-56. El Altar era el centro de la expiación.\n\n3. Restauración del Servicio: El restablecimiento de la adoración y los sacrificios de acuerdo con la Torá de Moshé.\n\nEl énfasis original era la soberanía de יְהוָה manifestada en la victoria y la restauración de Su Ley, celebrada durante ocho días a semejanza de la dedicación del Templo de Shlomó (Salomón) o la fiesta de Sucot.\n\nLa Inclusión del Milagro del Aceite (El Cambio Doctrinal)\n\nEl relato del milagro del aceite no se encuentra en 1 y 2 Macabeos. Fue documentado siglos después en el Talmud de Babilonia, específicamente en el tratado de Shabat 21b.\n\n• El Relato: La narrativa talmúdica sostiene que al rededicar el Templo, los sacerdotes solo encontraron un pequeño recipiente de aceite puro, sellado con el sello del Sumo Sacerdote, suficiente para encender el candelabro (Menoráh) por un solo día. Milagrosamente, ese aceite ardió durante ocho días, el tiempo necesario para producir nuevo aceite puro.\n\n• La Razón del Cambio: Los estudiosos sugieren que, después de la destrucción del Segundo Templo en el 70 E.M. (Era Mesianica), y ante la persecución romana, los líderes judíos buscaron minimizar el enfoque en la hazaña militar de los Macabeos (que podría interpretarse como una instigación a la revuelta contra Roma), y enfatizar un milagro de naturaleza espiritual y divina (el aceite). Esto permitió que la fiesta sobreviviera y se celebrara fuera de Jerusalén, enfocándose en la luz y la fe en vez de la guerra.\n\nEl resultado es que la Janucá moderna se centra principalmente en el encendido de la Januquía y la conmemoración de ese aceite, subordinando la importancia central de la rededicación del Altar y el restablecimiento del Pacto.\n\n________________________________________\n\n🌟 Restauración de Janucá en Yeshúa HaMashíaj\n\nLa verdadera restauración de la Fiesta de la Dedicación se encuentra en Yeshúa HaMashíaj, quien es el cumplimiento profético de todo lo que el Templo y el Altar representaban.\n\n1. Yeshúa es el Templo Rededicado\n\nEl Mashíaj confrontó directamente la profanación en el Templo, buscando restaurar la adoración pura, un acto que refleja la acción de los Macabeos.\n\n• Juan 2:19-21 (Peshita): Yeshúa respondió y les dijo: \"Destruyan este Templo, y en tres días lo levantaré.\" Y los Yahudim dijeron: \"Cuarenta y seis años ha tardado este Templo en ser construido, ¿y tú lo levantarás en tres días?\" Pero Él hablaba del Templo de Su cuerpo.\n\no Conexión Profética: Yeshúa es la piedra angular del nuevo Templo, Su cuerpo. Así como el Templo fue rededicado de la profanación helenista, Su sacrificio y resurrección en Shabat dedicaron un Templo eterno donde la Shejináh de יְהוָה habita, sin necesidad de paredes ni de sacrificios de animales.\n\n2. Yeshúa es la Luz y el Altar de Expiación\n\nEn la misma Fiesta de la Dedicación (Janucá), Yeshúa afirma Su identidad como la luz y como el Hijo de Elohim, validando la restauración de la santidad.\n\n• Juan 10:24-30 (Peshita): En el contexto de la fiesta de la dedicación, Yeshúa dice: \"Yo y el Padre somos Uno.\"\n\no Conexión Profética: El Altar de Janucá fue dedicado para el servicio a יְהוָה. Yeshúa, al afirmar ser MarYah (el mismo Adonai, según la Peshita), se revela como la fuente de la santidad y la dedicación. Él no solo restaura el servicio, sino que es el Altar donde la expiación final y perfecta fue ofrecida (Hebreos 13:10), y la luz verdadera (Juan 8:12) que disipa la oscuridad de la helenización y la asimilación.\n\n________________________________________\n\n🕯️ Cómo Restaurar la Celebración de Janucá en el Mashíaj\n\nLa restauración de Janucá para el creyente en Yeshúa debe centrarse en los principios originales de la Torá y su cumplimiento en el Mashíaj, trascendiendo el énfasis en el aceite talmúdico.\n\n1. Recordar la Soberanía de יְהוָה (La Victoria): Celebrar la mano de יְהוָה que interviene en la historia para preservar a Su pueblo y Su Torá. Al igual que los Macabeos lucharon contra la asimilación, debemos luchar contra la profanación en nuestras vidas, manteniéndonos firmes en la Palabra.\n\n2. Rededicar el Templo Interior (El Altar): El creyente es el Templo del Ruach HaKodesh. Janucá debe ser un tiempo de Teshuvá (arrepentimiento) y rededicación personal de nuestro corazón (el Altar) a יְהוָה.\n\no Aplicación Práctica: Dedicar los ocho días a purificar el corazón de \"ídolos\" (pecados, prioridades mundanas, o tradiciones humanas) que han profanado la adoración pura, reconociendo que la purificación viene por la sangre del Cordero de Elohim.\n\n3. Proclamar a Yeshúa, la Luz del Mundo: Encender las luces no como un milagro del aceite, sino como la proclamación de que Yeshúa, la Luz Verdadera, ha venido y ha hecho de nosotros luz para las naciones (Isaías 42:6).\n\nEl verdadero espíritu de Janucá es el compromiso inquebrantable con la Torá y la adoración pura restaurada y perfeccionada en Yeshúa HaMashíaj.\n\n🙏 Oración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\n\nEsta oración se centra en el principio de la dedicación y purificación del Altar, trasladando su significado físico (el Templo de Jerusalén) a la dedicación espiritual de nuestro corazón como el Templo y Altar personal a יְהוָה, que es posible solo a través de Yeshúa HaMashíaj.\n\n________________________________________\n\nBaruj Atah יְהוָה (Bendito eres Tú, יְהוָה).\n\nAdonai, Rey del Universo, te damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la Dedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre nuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio y la purificación del Altar.\n\nAsí como instruiste a Moshé a consagrar el primer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para rededicar el Altar profanado, Te pedimos:\n\n1. Dedica Nuestro Altar Interior: Purifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el Templo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\" que hemos permitido: los ídolos de este mundo, las tradiciones de hombres que anulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en nuestras acciones.\n\n• Líbranos de toda influencia helenista, de la asimilación que busca diluir Tu Palabra.\n\n• Restáuranos, como dice Tu Torá: \"Siete días harás expiación por el altar y lo santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n• Que cada pensamiento y cada acción sean un sacrificio aceptable, encendido por el fuego de Tu amor y Tu Ley.\n\n2. Proclama a Yeshúa, Nuestro Sumo Sacerdote y Altar: Sabemos que la verdadera y eterna dedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo de Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar definitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n• Que nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n• Te damos gracias, יְהוָה, porque en Yeshúa hallamos la Expiación perfecta, la purificación total que el Altar de bronce solo simbolizaba.\n\n3. Sé la Luz que Permanece (La Menoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca se apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia arda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach HaKodesh.\n\n• Haz de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה, eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el cumplimiento de toda profecía.\n\nRededicamos nuestras vidas, nuestros hogares y nuestros ministerios a Tu Nombre Kadosh, יְהוָה, en obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\n\nBaruj Atah יְהוָה, Mekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה, que Santificas al Pueblo de Israel).\n\nB'shem Yeshúa HaMashíaj, Amén.\n\n________________________________________\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj:\nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "📖 Janucá, la Abominación Desoladora y el Mashíaj",
+                contenido: "Janucá, la Abominación Desoladora y el Mashíaj\n\nLa Fiesta de Janucá, la dedicación, está intrínsecamente ligada al cumplimiento histórico de la profecía de la Abominación Desoladora dada al profeta Daniel, y al cumplimiento profético final de esa misma abominación en el Mashíaj Yeshúa.\n\n1. La Profecía de Daniel y el Cumplimiento en el Libro de Macabeos (El Tipo)\n\nEl profeta Daniel, siglos antes del evento de Janucá, predijo con precisión la profanación del Templo que llevaría a la revuelta Macabea.\n\nEl Profeta Daniel: La Abominación\n\n• Daniel 11:31: \"Y se levantarán de su parte tropas que profanarán el santuario y la fortaleza, y quitarán el sacrificio continuo, y pondrán la abominación desoladora.\"\n\nEl Cumplimiento Histórico (Janucá)\n\nEl libro de 1 Macabeos narra el cumplimiento directo de esta profecía por parte del rey griego-sirio, Antíoco IV Epífanes, el \"cuerno pequeño\" de la profecía de Daniel (Daniel 8:9-14).\n\n• 1 Macabeos 1:54: \"En el día quince del mes de Quislev, en el año ciento cuarenta y cinco, el rey Antíoco levantó la abominación de la desolación sobre el Altar de los holocaustos; y en las ciudades de Yehudá circundantes edificaron altares.\"\n\no El Acto de Profanación: Antíoco IV no solo detuvo el sacrificio continuo (el Tamid), sino que erigió un altar a Zeus sobre el Altar de Holocausto de יְהוָה en el Templo de Jerusalén. Este acto, la instalación de un culto pagano en el lugar santísimo, fue la primera Abominación Desoladora de la historia, causando la desolación del servicio a יְהוָה.\n\n• La Victoria Macabea (Janucá): La rededicación del Templo y la construcción de un nuevo Altar (1 Macabeos 4:42-59) fueron el acto de reversión de la abominación desoladora, restaurando la santidad y el Pacto, y cumpliendo temporalmente la profecía de Daniel sobre la purificación del Santuario.\n\n________________________________________\n\n2. La Advertencia de Yeshúa y el Cumplimiento Final (El Antitipo)\n\nEl Mashíaj Yeshúa confirmó que la profecía de Daniel no solo se cumplió en el pasado (Janucá), sino que tendría un cumplimiento futuro y final antes de Su segunda venida.\n\nYeshúa: El Altar y el Fin de la Desolación\n\n• Mateo 24:15 (Peshita): \"Por lo tanto, cuando veáis la abominación de la desolación, de la que habló Daniel el Profeta, que está establecida en el Lugar Kadosh; cualquiera que lee, entienda.\"\n\no Explicación: Yeshúa se refirió a la profecía como un evento futuro, lo que indica que la profanación de Antíoco IV fue un tipo o modelo que prefiguraba un evento escatológico aún mayor. La segunda Abominación Desoladora será un acto final de profanación total en el Templo físico, marcando la Gran Tribulación.\n\nYeshúa: El Templo y la Verdadera Dedicación\n\nEl Mashíaj es la clave para entender la dedicación perpetua que la festividad de Janucá anticipa:\n\n• El Juicio sobre el Templo: Yeshúa profetizó la destrucción del Segundo Templo (Lucas 21:6), implicando que la santidad no residía más en la estructura de piedra, sino en Él mismo, el Templo de Su Cuerpo (Juan 2:21).\n\n• La Rededicación Eterna: La primera abominación desoladora fue superada por la rededicación del Altar por los Macabeos, pero esta era temporal. La restauración definitiva y eterna es lograda por Yeshúa HaMashíaj, quien:\n\n1. Es el Altar: Proveyendo el sacrificio único que sana la desolación del pecado en el corazón del hombre (Hebreos 13:10).\n\n2. Es la Luz: Es la Shejináh que llena el Templo del creyente, impidiendo que la oscuridad de la abominación vuelva a habitar en él (Juan 8:12).\n\n________________________________________\n\n3. Conclusión Mesiánica\n\nJanucá, a través de la lente de Daniel y Yeshúa, nos enseña que:\n\n1. La Abominación siempre es la sustitución de la verdad de יְהוָה con el paganismo o la profanación, un espíritu que actúa históricamente (Antíoco) y escatológicamente (el anticristo).\n\n2. La Verdadera Dedicación no es solo un evento en el calendario, sino un estado del corazón donde se ha eliminado el altar pagano (el pecado) y se ha encendido la luz de la Torá y la presencia del Mashíaj, la Luz del Mundo.\n\nJanucá es, por lo tanto, una celebración profética de la victoria de la santidad del Mashíaj sobre la desolación del enemigo.\n\n🙏 Oración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\n\nEsta oración se centra en el principio de la dedicación y purificación del Altar, trasladando su significado físico (el Templo de Jerusalén) a la dedicación espiritual de nuestro corazón como el Templo y Altar personal a יְהוָה, que es posible solo a través de Yeshúa HaMashíaj.\n\n________________________________________\n\nBaruj Atah יְהוָה (Bendito eres Tú, יְהוָה).\n\nAdonai, Rey del Universo, te damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la Dedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre nuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio y la purificación del Altar.\n\nAsí como instruiste a Moshé a consagrar el primer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para rededicar el Altar profanado, Te pedimos:\n\n1. Dedica Nuestro Altar Interior: Purifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el Templo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\" que hemos permitido: los ídolos de este mundo, las tradiciones de hombres que anulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en nuestras acciones.\n\n• Líbranos de toda influencia helenista, de la asimilación que busca diluir Tu Palabra.\n\n• Restáuranos, como dice Tu Torá: \"Siete días harás expiación por el altar y lo santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n• Que cada pensamiento y cada acción sean un sacrificio aceptable, encendido por el fuego de Tu amor y Tu Ley.\n\n2. Proclama a Yeshúa, Nuestro Sumo Sacerdote y Altar: Sabemos que la verdadera y eterna dedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo de Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar definitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n• Que nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n• Te damos gracias, יְהוָה, porque en Yeshúa hallamos la Expiación perfecta, la purificación total que el Altar de bronce solo simbolizaba.\n\n3. Sé la Luz que Permanece (La Menoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca se apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia arda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach HaKodesh.\n\n• Haz de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה, eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el cumplimiento de toda profecía.\n\nRededicamos nuestras vidas, nuestros hogares y nuestros ministerios a Tu Nombre Kadosh, יְהוָה, en obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\n\nBaruj Atah יְהוָה, Mekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה, que Santificas al Pueblo de Israel).\n\nB'shem Yeshúa HaMashíaj, Amén.\n\n________________________________________\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj:\nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "🦁 Janucá: Prefiguración del\nAnti-Mashíaj y el Llamado a los Nuevos Macabeos\n",
+                contenido: "Janucá no\nsolo conmemora una victoria pasada, sino que sirve como una advertencia\nprofética y un modelo de resistencia para la era final, donde la amenaza del Anti-Mashíaj\nserá la culminación de la Abominación Desoladora.\n1. Antíoco\nIV Epífanes como Tipo del Anti-Mashíaj\nLa historia\nde Antíoco IV Epífanes, cuyo ataque al Templo y a la Torá desató la revuelta de\nJanucá, es un modelo (tipo) claro de la figura final del Anti-Mashíaj (Anticristo).\n\nProfanación Global (El Espíritu de\nAntíoco): Antíoco IV se autoproclamó \"Epífanes\" (dios\nmanifestado), exigiendo ser adorado y buscando reemplazar la adoración a יְהוָה con el culto a Zeus.\n\nConexión con el Anti-Mashíaj: El\nAnti-Mashíaj hará exactamente lo mismo a una escala global, exigiendo\nadoración universal e instalándose en el Templo, como lo describe el Brit\nHadashah.\n\n2 Tesalonicenses 2:4 (Peshita):\n\"El cual se levanta y se engríe sobre todo aquello que se nombra\nAdonai, o es adorado; hasta el punto de que se sienta en el Templo de\nAdonai como si fuera Adonai, para mostrarse a sí mismo de que es\nAdonai.\"\n\nAbolición de la Torá: Antíoco\nprohibió el Shabat, la circuncisión y los sacrificios, buscando la asimilación\nforzada (helenización).\n\nConexión con el Anti-Mashíaj: Su\nmanifestación final buscará abolir las Leyes y los Tiempos de יְהוָה, como lo describe el profeta\nDaniel.\n\nDaniel 7:25: \"Y hablará\npalabras contra el Altísimo, y a los kadoshim del Altísimo (los santos)\nquebrantará, y pensará en cambiar los tiempos y la ley.\"\n\nJanucá es,\npor lo tanto, un ensayo de cómo el espíritu del mal busca desolar el Lugar\nKadosh y cómo los hijos de Israel y los creyentes deben resistir.\n\n\n2. Los\nCreyentes como los \"Nuevos Macabeos\"\nLa\nresistencia de los Macabeos (los Jashmonaim) es el modelo bíblico de cómo el\npueblo de יְהוָה\ndebe responder a la persecución religiosa y la profanación. La Kehiláh del\nMashíaj (la congregación) es llamada a ser la nueva vanguardia de esta\nresistencia, guiada por el León de la Tribu de Yehudáh.\nGuiados por\nel \"León de la Tribu de Yehudáh\"\nLa verdadera\nguía de la resistencia final no es un general militar, sino el Mashíaj Yeshúa\nmismo.\n\nApocalipsis 5:5 (Peshita):\n\"Uno de los Ancianos me dice: ‘No llores; he aquí, ha vencido el León\nque es de la Tribu de Yehudáh y la Raíz de David, para abrir el libro y\ndesatar sus siete sellos’.\"\n\nExplicación: El \"León de la\nTribu de Yehudáh\" (Yeshúa) es el verdadero Judá (Yehudáh significa Alabanza),\ncuyo liderazgo es la fuente de la victoria para los creyentes. Él es el\nRey que nos guía a luchar por la pureza de la Torá y la adoración.\n\nLa Sangre\nPreciosa: Nuestra Arma de Dedicación\nLos Macabeos\nlucharon con espadas por la dedicación del Altar de piedra. Los creyentes en\nYeshúa luchan con una arma superior por la dedicación del Altar del corazón.\n\nNuestra Expiación: La sangre de los\nsacrificios en el Templo rededicado era temporal; el Brit Hadashah nos\nrevela el sacrificio final.\n\n1 Pedro 1:18-19 (Peshita):\n\"Porque sabéis que no fuisteis rescatados de vuestra vana conducta\nheredada de vuestros padres con plata corruptible y oro, sino con la\npreciosa sangre del Mashíaj, como Cordero inmolado, inmaculado y sin\nmancha.\"\n\nAplicación de Janucá: La Sangre\nPreciosa de Yeshúa es lo que purifica y rededica nuestro Templo interior,\nhaciendo ineficaz la profanación del enemigo. La resistencia del creyente\nes permanecer inmaculado y santificado por Su sangre, rechazando la marca\nde la asimilación mundial (la marca de la bestia), que es la abominación\ndesoladora final.\n\nLa\nconmemoración de Janucá es un recordatorio constante de que debemos velar y\norar, manteniéndonos firmes en la Torá Viviente (Yeshúa), para que cuando el Antimashíaj\nse manifieste, seamos hallados como los Macabeos Espirituales: fieles,\nkadoshim, y dedicados al único יְהוָה y a Su Mashíaj.\n\n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\nLíbranos\nde toda influencia helenista, de la asimilación que busca diluir Tu\nPalabra.\n\nRestáuranos,\ncomo dice Tu Torá: \"Siete días harás expiación por el altar y lo\nsantificarás; y será un altar santísimo\" (Éxodo 29:37).\n\nQue\ncada pensamiento y cada acción sean un sacrificio aceptable, encendido por\nel fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\nQue\nnuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\nTe\ndamos gracias, יְהוָה,\nporque en Yeshúa hallamos la Expiación perfecta, la purificación\ntotal que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\nHaz\nde nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה,\neres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\ncumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa\nHaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "📖 Janucá y Yeshúa HaMashíaj en\nel Libro de Yohanan (Juan)\n",
+                contenido: "El evangelio\ndel apóstol Yohanan (Juan) ofrece el contexto más directo del Brit Hadashah\nsobre Janucá, la Fiesta de la Dedicación, al narrar cómo Yeshúa asistió a esta\nfiesta en Jerusalén y, en ese marco, reveló Su identidad como el Mashíaj y Su\nunidad con יְהוָה.\nI. Conexión\nde Yeshúa con Janucá (Yohanan 10:22-30)\nEl Pasaje\nClave del Brit Hadashah (Peshita)\n\nJuan 10:22-23: \"Y en\nYerushaláyim se celebraba la fiesta de la dedicación, y era invierno. Y\nYeshúa estaba andando en el Templo, en el pórtico de Shelomo.\"\n\nEstudio: Yohanan, al mencionar que\nera la fiesta de la dedicación (Janucá), establece deliberadamente\nun paralelismo: la conmemoración de la limpieza y dedicación del Templo\npor los Macabeos coincide con el momento en que Yeshúa, el verdadero\nTemplo, se presenta y es cuestionado sobre Su identidad. Su presencia\nallí valida la festividad histórica y la dirige hacia Su propio\ncumplimiento profético.\n\nLa\nDeclaración del Mashíaj en el Contexto de la Dedicación\nLa multitud\npresiona a Yeshúa para que revele si Él es el Mashíaj. Su respuesta establece\nSu autoridad como el Buen Pastor y Su deidad, que es el fundamento de toda\ndedicación verdadera.\n\nJuan 10:27-30 (Peshita): \"Mis\novejas oyen Mi voz, y Yo las conozco, y Me siguen. Y Yo les doy vida\neterna, y no se perderán para siempre, y nadie las arrebatará de Mi mano. Mi\nPadre, que Me las dio, es más grande que todo, y nadie puede arrebatar de\nla mano de Mi Padre. Yo y el Padre somos Uno.\"\n\nExplicación: Esta declaración de Unidad\nCompuesta (Echad) con el Padre, יְהוָה, es la cumbre de la revelación de\nJanucá. Los Macabeos dedicaron un altar a יְהוָה; Yeshúa, en la misma fiesta,\nafirma ser el mismo Adonai (MarYah en la Peshita), el único a quien se\ndebe la dedicación. La dedicación del Templo físico, forzada por la\nprofanación, es reemplazada por la dedicación a la Persona de Yeshúa, en\nquien habita la plenitud de la Deidad.\n\n\n\nII. Conexión\ncon la Torá y los Profetas\nLa\ndeclaración de Yeshúa en Janucá se conecta directamente con los temas centrales\nde la Torá y los Profetas.\nConexión con\nla Torá: La Consagración y la Luz\n1.   El Shabat como Sello de Santidad: La\nprofanación de Antíoco IV Epífanes comenzó con la prohibición del Shabat y la\ncircuncisión. Janucá celebra la restauración de la Torá.\no    Éxodo 31:13: \"Ciertamente Mis días\nde Shabat guardaréis; porque es señal entre Yo y vosotros por vuestras\ngeneraciones, para que sepáis que Yo soy יְהוָה que os santifico.\"\no    Cumplimiento en Yeshúa: Yeshúa es la\nplenitud de la santidad y el Adon del Shabat. Su presencia en la fiesta de la\ndedicación afirma que la santidad y la dedicación dependen de la obediencia a\nla Torá y el reconocimiento de יְהוָה como el santificador, título que Él se atribuye.\n2.   La Menoráh y la Luz de la Vida: La Menoráh\n(Candelabro) en el Templo era el símbolo de la luz de יְהוָה para Israel.\no    Juan 8:12 (Peshita): \"Otra vez les\nhabló Yeshúa, diciendo: Yo soy la luz del mundo; el que Me sigue, no andará en\noscuridad, sino que tendrá la luz de la vida.\"\no    Cumplimiento en Janucá: La celebración\nde Janucá, que se centra en el encendido de luces para conmemorar la\nrestauración del servicio de la Menoráh, es el marco perfecto para la\nafirmación de Yeshúa. Él es la verdadera Luz que la Menoráh prefiguraba.\nLa dedicación del Templo sin Su luz es incompleta; solo la dedicación a Yeshúa\nilumina verdaderamente el camino.\nConexión con\nlos Profetas: El Pastor de Israel\nEl tema de\nYeshúa como el Buen Pastor, revelado en Janucá, cumple directamente con las\nprofecías del Tanaj sobre el Mesías.\n\nEzequiel 34:23-24 (Profeta\nEzequiel): \"Y levantaré sobre ellas un pastor, y Él las pastoreará, Mi\nsiervo David; Él las pastoreará y Él les será por pastor. Y Yo יְהוָה les seré por Elohim, y Mi siervo\nDavid será Príncipe en medio de ellas; Yo יְהוָה he hablado.\"\n\nCumplimiento en Yeshúa: En el\ncontexto de Janucá, al hablar de Sus ovejas que oyen Su voz (Juan 10:27),\nYeshúa se presenta como el Pastor Mesiánico prometido por Ezequiel (el David\nmayor), que es a la vez siervo y Príncipe. El Pastor tiene la autoridad\nde יְהוָה (Mi Padre y Yo somos Uno). Su pastoreo es lo que\ngarantiza la seguridad eterna de la dedicación.\n\nLa\ndedicación de Janucá, por lo tanto, es la plataforma histórica donde Yeshúa\nHaMashíaj se revela como el verdadero Objeto de la Dedicación, el Templo de\nElohim, el Pastor Profético, y la Luz Eterna que da vida, cumpliendo la Ley y\nlos Profetas.\n\n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\nLíbranos\nde toda influencia helenista, de la asimilación que busca diluir Tu\nPalabra.\n\nRestáuranos,\ncomo dice Tu Torá: \"Siete días harás expiación por el altar y lo\nsantificarás; y será un altar santísimo\" (Éxodo 29:37).\n\nQue\ncada pensamiento y cada acción sean un sacrificio aceptable, encendido por\nel fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\nQue\nnuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\nTe\ndamos gracias, יְהוָה,\nporque en Yeshúa hallamos la Expiación perfecta, la purificación\ntotal que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\nHaz\nde nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה,\neres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\ncumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa HaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "👑 Janucá Profética La\nRededicación del Reino\n",
+                contenido: "Janucá, más\nque una fiesta histórica, es una profecía en acción que anticipa el\nestablecimiento final del Reino de יְהוָה sobre la tierra. La Rededicación del\nTemplo por los Macabeos fue un tipo que apunta a la Rededicación del Reino a\ntravés de Yeshúa HaMashíaj.\nI. La\nAbominación del Reino Terrenal\nLa crisis de\nJanucá comenzó cuando el Reino de Judá (Yehudáh) se vio presionado por la\ncultura helenista de Antíoco IV. La verdadera profanación fue el intento de sustituir\nla Soberanía de יְהוָה (el Reino) por la soberanía humana (el paganismo griego).\nLa Torá:\nPrincipio de la Soberanía de יְהוָה\nLa Torá\nestablece que Israel es una nación dedicada únicamente a su Rey celestial.\n\n Deuteronomio 6:4-5: \"Oye,\n     Yisra'el: יְהוָה nuestro Elohim, יְהוָה Uno es (Echad). Y amarás a יְהוָה tu Elohim con todo tu corazón, y\n     con toda tu alma, y con todas tus fuerzas.\"\n\n \n  Profanación: La Abominación\n      Desoladora es la negación de esta unidad y soberanía, intentando imponer\n      un dios o un rey ajeno en el corazón del pueblo. Janucá es el ejemplo de\n      la defensa de esta unicidad.\n\n \nII. La\nProfecía del Reinado Rededicado\nLos Profetas\nanticiparon un tiempo en que la realeza sería restaurada y el Rey sería el\nencargado de rededicar el mundo entero a יְהוָה.\nConexión con\nel Profeta Zacarías: El Sumo Sacerdote y el Rey\nLa visión\nprofética final sobre la restauración se centra en la figura de un\nSacerdote-Rey que trae la luz y la paz.\n\n Zacarías 6:12-13 (Profeta\n     Zacarías): \"Y háblale, diciendo: Así ha hablado יְהוָה de los ejércitos, diciendo: He\n     aquí el varón cuyo nombre es Renuevo (Tzemaj), el cual brotará de su\n     lugar, y edificará el Templo de יְהוָה. Él edificará el Templo de יְהוָה, y Él llevará gloria, y se sentará\n     y reinará en Su trono, y será sacerdote en Su trono; y el consejo de paz\n     estará entre ambos.\"\n\n \n  Cumplimiento Mesiánico: Yeshúa\n      HaMashíaj es el Renuevo (Tzemaj) que no solo rededica el Templo (Su\n      cuerpo), sino que rededica el Reino. Él es el Rey Sacerdotal (como\n      Melquisedec) que une los roles. Su reinado es la Rededicación del Reino.\n\n \nIII. El\nCumplimiento en el Brit Hadashah: El Reino Ya Rededicado\nEl Brit\nHadashah muestra que el Reino se inauguró con Yeshúa y Su autoridad.\nLa\nRededicación Mesiánica del Trono\nEn el Brit\nHadashah, la dedicación de Janucá trasciende el edificio y se centra en el trono\nde Yeshúa como Rey y Juez.\n\n Hechos 2:36 (Peshita): \"Que\n     toda la casa de Yisra'el sepa con certeza que a este Yeshúa a quien\n     vosotros Ejecutasteis, Adonai lo ha hecho Adon y Mashíaj.\"\n\n \n  Aplicación Profética: La dedicación\n      de Yeshúa por el Padre como Adon y Mashíaj es el acto más grande de\n      rededicación. El trono que fue profanado por la idolatría de Antíoco, y\n      la posterior dominación romana, es rededicado y ocupado por el Rey\n      legítimo que trae el Malkut Shamáyim (Reino de los Cielos). El Reino,\n      ahora en los cielos, será manifestado en la tierra con Su regreso.\n\n \nLa\nRededicación de los Ciudadanos del Reino\nEl creyente\nes llamado a ser un ciudadano del Reino que ha sido rededicado, actuando como\nun \"macabeo\" bajo el Reinado de Yeshúa.\n\n 1 Pedro 2:9 (Peshita): \"Pero\n     vosotros sois linaje escogido, un sacerdocio real, una nación kadosh, un\n     pueblo que ha sido puesto aparte, para que anunciéis las virtudes de Aquel\n     que os llamó de las tinieblas a Su luz admirable.\"\n\n \n  Conexión con Janucá: Así como los\n      Macabeos purificaron el Templo, los creyentes somos llamados a vivir apartados\n      (kadosh) en medio de un mundo helenizado (asimilado), manteniendo\n      encendida la luz de la Torá y el testimonio de Yeshúa HaMashíaj hasta que\n      el Rey regrese y el Reino se establezca plenamente.\n\n \nJanucá\nProfética nos recuerda que el Mashíaj es el Rey cuya dedicación fue la victoria\nsobre el paganismo y que Su Reino es eterno.\n\n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\n Líbranos\n     de toda influencia helenista, de la asimilación que busca diluir Tu\n     Palabra.\n\n Restáuranos,\n     como dice Tu Torá: \"Siete días harás expiación por el altar y lo\n     santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n Que\n     cada pensamiento y cada acción sean un sacrificio aceptable, encendido por\n     el fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n Que\n     nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n Te\n     damos gracias, יְהוָה,\n     porque en Yeshúa hallamos la Expiación perfecta, la purificación\n     total que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\n Haz\n     de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה,\n     eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\n     cumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa HaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "💎 El Templo Viviente y la\nDedicación del Corazón\n",
+                contenido: "La Fiesta de\nJanucá (Dedicación) es el puente profético que nos lleva del Templo físico,\nrededicado por los Macabeos, al concepto fundamental del Templo Espiritual\nViviente, el cual es el creyente en Yeshúa HaMashíaj. La verdadera dedicación\nque busca יְהוָה\nes la del corazón y el espíritu.\nI. La\nSustitución Profética del Templo de Piedra\nLa Torá y\nlos Profetas establecen el principio de que la presencia de יְהוָה (la Shejináh) es lo que confiere\nsantidad al lugar, no el lugar en sí. El Templo físico era un modelo (Tabnit)\nde una realidad espiritual mayor.\nA. El Templo\ncomo Símbolo (Tanaj)\n\n 1 Reyes 8:27 (La oración de\n     Shlomó): \"Pero, ¿es verdad que Elohim morará sobre la tierra? He\n     aquí, los cielos, y los cielos de los cielos, no Te pueden contener; ¡cuánto\n     menos esta Casa que yo he edificado!\"\n\n \n  Estudio: Ya en la dedicación del\n      Primer Templo, se reconoció que יְהוָה no estaba limitado por\n      estructuras físicas. La dedicación era un acto de consagración de la\n      humanidad a la voluntad de יְהוָה, manifestada en el corazón de\n      Israel.\n\n \nB. El Templo\nes el Mashíaj (Brit Hadashah)\nYeshúa\nHaMashíaj se presentó a Sí mismo como el cumplimiento final del Templo.\n\n Juan 2:21 (Peshita): \"Pero Él\n     hablaba del Templo de Su cuerpo.\"\n\n \n  Conexión con Janucá: El Templo\n      profanado por Antíoco IV y rededicado por los Macabeos era una sombra de\n      la profanación y rededicación del cuerpo del Mashíaj. Su muerte y\n      resurrección en Shabat fueron el acto definitivo de dedicación,\n      estableciendo un acceso nuevo y viviente a יְהוָה (Hebreos 10:20). El Mashíaj se\n      convierte en la única fuente de santidad y la base de la dedicación.\n\n \nII. La\nDedicación del Corazón: El Templo del Ruach HaKodesh\nLa victoria\nde Janucá, la limpieza del Santuario, se aplica espiritualmente a la limpieza y\ndedicación del creyente por el Ruach HaKodesh.\nA. \nProfanación y Purificación (La Ley del Altar)\nEl proceso\nde purificación del Altar en la Torá (Éxodo 29) es el modelo para la dedicación\npersonal.\n\n 1 Corintios 3:16 (Peshita):\n     \"¿No sabéis que vosotros sois el Templo de Elohim, y que el Ruach de\n     Elohim mora en vosotros?\"\n\n \n  Aplicación Espiritual: El creyente\n      ya no necesita un edificio de piedra para ser un lugar Kadosh\n      (santo). El corazón se convierte en el Altar de la Rededicación, y debe\n      ser protegido de toda \"abominación desoladora\" espiritual, que\n      es cualquier ídolo, pecado o enseñanza que intente sustituir la verdad y\n      soberanía de יְהוָה en la vida.\n\n \nB. La Luz de\nla Conciencia\nSi Janucá\ncelebra el encendido de la Menoráh (luz física), su enseñanza espiritual\nes la luz de la conciencia y la guía del Ruach HaKodesh.\n\n Salmos 119:105 (Tanaj): \"Lámpara\n     es a mis pies Tu palabra, y luz a mi camino.\"\n\n \n  Conexión con el Templo Viviente:\n      La dedicación del corazón implica encender y mantener encendida la luz de\n      la Torá en la vida. Esto se logra permitiendo que la Palabra de יְהוָה (Yeshúa) ilumine cada decisión,\n      purificando las intenciones y manteniendo la vida en un estado constante\n      de apartamiento (santidad) y dedicación al Pacto.\n\n \nIII. El\nLlamado a la Vida Kadosh\nJanucá, en\nsu cumplimiento en Yeshúa, nos llama a una vida de consagración constante,\nsiguiendo el ejemplo del Mashíaj que se dedicó a Sí mismo por la voluntad de Su\nPadre.\n\n Hebreos 10:10 (Peshita): \"Por\n     esta voluntad, nosotros hemos sido santificados por la ofrenda del cuerpo\n     de Yeshúa HaMashíaj una vez para siempre.\"\n\n \n  Rededicación Permanente: Si fuimos\n      santificados por la ofrenda de Yeshúa, la celebración de Janucá es el\n      tiempo para reafirmar esa dedicación, asegurando que nuestro Templo\n      Viviente esté siempre limpio y que el sacrificio de Yeshúa no haya sido\n      en vano. La vida del creyente es la fiesta de dedicación perpetua.\n\n \n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\n Líbranos\n     de toda influencia helenista, de la asimilación que busca diluir Tu\n     Palabra.\n\n Restáuranos,\n     como dice Tu Torá: \"Siete días harás expiación por el altar y lo\n     santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n Que\n     cada pensamiento y cada acción sean un sacrificio aceptable, encendido por\n     el fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n Que\n     nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n Te\n     damos gracias, יְהוָה,\n     porque en Yeshúa hallamos la Expiación perfecta, la purificación\n     total que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\n Haz\n     de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה,\n     eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\n     cumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa HaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "🔥 2. La Luz de la Menoráh:\nFigura del Mashíaj\n",
+                contenido: "La Menoráh\n(Candelabro) es uno de los utensilios más sagrados y simbólicos del Tabernáculo\ny el Templo. En el contexto de Janucá, la urgencia de re-encender la Menoráh\ntras la profanación griega apunta directamente a Yeshúa HaMashíaj como\nel cumplimiento final de la Luz de יְהוָה en el mundo.\nI.\nLa Menoráh en la Torá: La Luz del Mandato Eterno\nLa\ninstrucción para la construcción y el servicio de la Menoráh se encuentra en la\nTorá, estableciendo su función como una luz perpetua (Ner Tamid) en la\npresencia de יְהוָה.\nA.\nLa Estructura y el Aceite\n1.   Modelo Divino: La Menoráh fue diseñada según un patrón\nrevelado directamente a Moshé en el Monte (Éxodo 25:9).\n2.   El Aceite Puro: El aceite para el encendido debía ser aceite\npuro de olivas machacadas (Shemen Zayit Zach) para mantener la luz\nardiendo (Levítico 24:2).\no    Conexión Profética: Este aceite puro prefigura al Ruach\nHaKodesh (Espíritu Santo), la unción que hace posible la luz y el servicio\na יְהוָה. Yeshúa fue ungido con el Ruach sin\nmedida, haciéndole el Mashíaj (el Ungido) definitivo.\nB.\nLa Función de Testimonio\nLa Menoráh\nestaba colocada en el Lugar Kadosh para iluminar el Pan de la Proposición\n(el pan de la Presencia) y el Altar del Incienso. Su luz no tenía la\nintención de iluminar el Templo desde el exterior, sino de testificar\nante יְהוָה que Su luz estaba presente.\n\n Éxodo 27:21: Ordena que la luz arda desde la\n     tarde hasta la mañana \"delante de יְהוָה\".\n\n\nII.\nLa Menoráh en los Profetas: El Testimonio del Mesías\nLos Profetas\nutilizaron la imagen de la luz y el candelabro para hablar de la restauración\nde Israel y la venida del Mesías.\nA.\nEl Candelabro de Zacarías\nEl profeta\nZacarías tuvo una visión de un candelabro y dos olivos, que habla de la fuente\nde la luz.\n\n Zacarías 4:2, 6 (Profeta Zacarías): \"Y me dijo: '¿Qué ves?' Y\n     respondí: 'Veo un candelabro todo de oro, con un tazón encima, y sus siete\n     lámparas encima de él...'... No con ejército, ni con fuerza, sino con\n     Mi Ruach —ha dicho יְהוָה de los ejércitos.\"\n\n \n  Cumplimiento Mesiánico: La luz de la Menoráh no proviene\n      de la fuerza militar de los Macabeos (Janucá) o del poder humano, sino de\n      la unción del Ruach. Yeshúa, como el Templo, es la lámpara misma,\n      y Su luz es mantenida por el Espíritu de יְהוָה, estableciendo el Reino por Su\n      poder (Juan 3:34).\n\n \nB.\nLa Luz para las Naciones\nIsaías\nprofetizó que el siervo de יְהוָה sería la luz para el mundo.\n\n Isaías 42:6 (Profeta Isaías): \"Yo יְהוָה te he llamado en justicia, y te\n     sostendré por la mano; Te guardaré y te pondré como Pacto para el\n     pueblo, como Luz para las naciones.\"\n\n \n  Conexión Profética: La Luz de la Menoráh,\n      confinada al Lugar Kadosh, se expande en el Mashíaj para ser la Luz\n      Universal. Yeshúa es la Luz que ilumina a todo ser humano que\n      viene al mundo.\n\n \n\n\nIII.\nEl Cumplimiento en Yeshúa HaMashíaj (Brit Hadashah)\nYeshúa es el\ncumplimiento de la Menoráh. Él es la encarnación de la Luz, cuya presencia en\nla Fiesta de la Dedicación revela Su identidad.\nA.\nYeshúa: La Luz del Mundo\nLa\nafirmación más explícita de Yeshúa como la Luz se da en la Fiesta de Sucot\n(Cabañas), la cual sigue en tema y tiempo a Janucá.\n\n Juan 8:12 (Peshita): \"Otra vez les habló Yeshúa,\n     diciendo: Yo soy la luz del mundo; el que Me sigue, no andará en\n     oscuridad, sino que tendrá la luz de la vida.\"\n\n \n  Aplicación a Janucá: En la Fiesta de la Dedicación, Yeshúa\n      declara ser la Fuente Inagotable de esa Luz. Él es el único que puede\n      mantener la luz del conocimiento de יְהוָה ardiendo eternamente en el\n      corazón humano.\n\n \nB.\nYeshúa: El Candeleros en el Trono\nLa imagen de\nla Menoráh aparece de nuevo en el Brit Hadashah, conectada directamente al\nMashíaj y a Su Kehiláh (congregación).\n\n Apocalipsis 1:12-13, 20 (Peshita): Yohanan vio a Yeshúa \"en\n     medio de siete candeleros de oro.\" Yeshúa explica: \"Los\n     siete candeleros que viste son las siete congregaciones.\"\n\n \n  El Templo Viviente: Si los siete candeleros\n      representan a la Kehiláh (el Templo Viviente), entonces la\n      posición de Yeshúa en medio de ellos significa que Él es el Sustento,\n      la Fuente de la Luz y la Dedicación de Su pueblo. La luz que arde en\n      los creyentes es Su luz, alimentada por el aceite del Ruach HaKodesh.\n\n \nLa\ncelebración de Janucá es el recordatorio de que en el medio de la mayor\noscuridad (la profanación y la persecución), Yeshúa HaMashíaj es la Luz\nVerdadera y Eterna que trae la Rededicación del Templo de יְהוָה en el espíritu.\n\n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\n Líbranos\n     de toda influencia helenista, de la asimilación que busca diluir Tu\n     Palabra.\n\n Restáuranos,\n     como dice Tu Torá: \"Siete días harás expiación por el altar y lo\n     santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n Que\n     cada pensamiento y cada acción sean un sacrificio aceptable, encendido por\n     el fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n Que\n     nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n Te\n     damos gracias, יְהוָה,\n     porque en Yeshúa hallamos la Expiación perfecta, la purificación\n     total que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\n Haz\n     de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהوָה,\n     eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\n     cumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa HaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            },
+            {
+                titulo: "🏛️ Janucá y la Dedicación del\nAltar: La Evolución de la Consagración\n",
+                contenido: "La\ndedicación del Altar, central en la conmemoración de Janucá, no es un evento\naisado, sino la culminación de un principio eterno de la Torá: la consagración\ntotal a יְהוָה. Este principio se manifiesta en tres grandes hitos de\ndedicación en el Tanaj, que encuentran su cumplimiento en Yeshúa HaMashíaj.\nI.\nEl Fundamento en la Torá: Moshé y la Consagración del Mishkán\nLa Torá\nestablece el primer y más fundamental precedente para la dedicación del Altar.\nEl acto de consagrar el Tabernáculo (Mishkán) y sus utensilios era un\nmandamiento de יְהוָה para hacer de ellos un lugar kadosh (apartado).\nTexto\nBase de la Torá\n\n Éxodo 29:36-37: \"Y sacrificarás cada día un\n     novillo como sacrificio por el pecado, para hacer expiación; y purificarás\n     el altar, al ofrecer el sacrificio por él, y lo ungirás para santificarlo.\n     Siete días harás expiación por el altar y lo santificarás; y será un\n     altar santísimo; cualquiera que toque el altar será santificado.\"\nEstudio\ny Conexión con Janucá\n1.   Expiación Necesaria: El Altar requería siete días de expiación\ny purificación antes de ser apto para el servicio.\n2.   Santidad Inseparable: La santidad del Altar era tan\npoderosa que el simple contacto santificaba al objeto.\n3.   Janucá: El festejo de Janucá por ocho días\n(1 Macabeos 4:56) se considera una réplica de esta dedicación inicial, o de la\nFiesta de Sucot (Cabañas), que también dura siete días más el octavo de\nconclusión. Los Macabeos repitieron el acto de purificación para restaurar la\nsantidad perdida por la abominación.\nII.\nEl Precedente del Reino: El Rey Shlomó y la Dedicación del Primer Templo\nLa\ndedicación del Templo permanente de Jerusalén por el Rey Shlomó\n(Salomón) establece el estándar de gozo y la manifestación de la Shejináh\nde יְהוָה en respuesta a la consagración.\nTexto\nBase del Rey Shlomó\n\n 1 Reyes 8:62-63: \"Y el rey y todo Yisra'el con\n     él ofrecieron sacrificio delante de יְהוָה. Y ofreció Shlomó como sacrificio\n     de paz que él presentó a יְהוָה, veintidós mil bueyes y ciento\n     veinte mil ovejas. Así dedicaron el rey y todo Bene Yisra'el la\n     Casa de יְהוָה.\"\nEstudio\ny Conexión con Janucá\n1.   Dedicación con Gozo: La dedicación de Shlomó fue un evento\nde gran gozo y sacrificio masivo, un acto de consagración total del\nReino al servicio de יְהוָה.\n2.   La Llama de יְהוָה: El evento fue validado por fuego del cielo que\nconsumió la ofrenda y la Gloria de יְהוָה que llenó la Casa, impidiendo a los\nsacerdotes ministrar (1 Reyes 8:10-11).\n3.   Janucá: La rededicación Macabea fue, en\n鷗sencia, un intento de re-encender esa llama y restaurar esa Gloria,\nvolviendo a la adoración pura establecida por Shlomó, contrastando con el\npaganismo de Antíoco.\nIII.\nLa Restauración Post-Exilio: Nehemías y la Consagración de la Muralla y el\nPueblo\nNehemías y Esdras lideraron la dedicación del Muro\nde Jerusalén y del Pueblo después del exilio. Esta dedicación\nenfatizó la obediencia a la Torá como el verdadero acto de consagración,\npreparando el corazón para el Mesías.\nTexto\nBase de Nehemías\n\n Nehemías 12:27: \"Y en la dedicación\n     del muro de Yerushaláyim buscaron a los levitas de todos sus lugares para\n     traerlos a Yerushaláyim, para hacer la dedicación con gozo, con\n     alabanzas y con cantos, con címbalos, salterios y arpas.\"\n\n Nehemías 8:18: \"Y leyó Esdras en el libro de\n     la Torá de Elohim cada día, desde el primer día hasta el último; y\n     celebraron la fiesta siete días, y al octavo día hubo asamblea solemne,\n     conforme al mandamiento.\"\nEstudio\ny Conexión con Janucá\n1.   Dedicación de la Frontera: Nehemías dedicó el Muro como la separación\nfísica y espiritual entre lo kadosh (la ciudad) y lo profano (el\nexterior).\n2.   Dedicación de la Torá: La verdadera dedicación se centró en lalectura y obediencia a la Torá, reconociendo que la consagración es una\ncuestión de Pacto y obediencia comunitaria.\n3.   Janucá: La lucha de Janucá fue la defensa final\nde esta separación (santidad), resistiendo la helenización que buscaba\nderribar el \"muro\" de la Torá erigido por Nehemías y Esdras.\n\n\n👑\nCumplimiento Profético en Yeshúa HaMashíaj\nTodos estos\nactos de dedicación —del Tabernáculo, del Templo y del Muro— convergen en el\ncumplimiento de Yeshúa HaMashíaj.\nEl\nAltar Santísimo (Expiación)\n\n \n  \n   \n   Verso\n   Profético (Tanaj)\n\n   \n   \n   Explicación\n   de Cumplimiento\n\n   \n   \n   Verso\n   de Cumplimiento (Brit Hadashah)\n\n   \n  \n \n \n  \n  Éxodo\n  29:36-37 (Altar\n  Santísimo)\n\n  \n  \n  El Altar\n  requería siete días de expiación continua para ser santísimo.\n\n  \n  \n  Hebreos\n  9:11-12 (Peshita):\n  \"Pero el Mashíaj, sumo sacerdote de los bienes por venir, entró\n  una vez y para siempre al Lugar Kadosh por un Templo mayor y más perfecto... y\n  por Su propia sangre, y obtuvo la redención eterna.\"\n\n  \n \n \n  \n  Aplicación\n  de Janucá:\n\n  \n  \n  Yeshúa es\n  el Altar y el Sacrificio que, con una sola ofrenda, logró una dedicación\n  eterna y perfecta, sin necesidad de repeticiones. La consagración que el\n  Altar de Janucá solo pudo simbolizar es real en Él.\n\n  \n  \n El\nTemplo Viviente (La Gloria de יְהוָה)\n\n \n  \n   \n   Verso\n   Profético (Tanaj)\n\n   \n   \n   Explicación\n   de Cumplimiento\n\n   \n   \n   Verso\n   de Cumplimiento (Brit Hadashah)\n\n   \n  \n \n \n  \n  1\n  Reyes 8:10-11\n  (Gloria que llena el Templo)\n\n  \n  \n  La Shejináh\n  de יְהוָה llenó el Templo de Shlomó, revelando\n  Su presencia.\n\n  \n  \n  Juan\n  1:14 (Peshita):\n  \"Y la Palabra se hizo carne, y tabernaculizó entre nosotros, y\n  vimos Su gloria, gloria como la del Unigénito del Padre, lleno de gracia y de\n  verdad.\"\n\n  \n \n \n  \n  Aplicación\n  de Janucá:\n\n  \n  \n  Yeshúa es la Gloria de יְהוָה encarnada. Él es la Menoráh\n  Viviente y la Shejináh que tabernaculizó (plantó Su morada)\n  en medio de la humanidad. La verdadera luz de Janucá es Su revelación.\n\n  \n  \n La\nDedicación del Pueblo (El Muro Kadosh)\n\n \n  \n   \n   Verso\n   Profético (Tanaj)\n\n   \n   \n   Explicación\n   de Cumplimiento\n\n   \n   \n   Verso\n   de Cumplimiento (Brit Hadashah)\n\n   \n  \n \n \n  \n  Nehemías\n  12:27\n  (Dedicación con gozo y alabanza)\n\n  \n  \n  La\n  consagración del muro y el pueblo se hizo con gran gozo y el retorno a la\n  Torá.\n\n  \n  \n  1\n  Corintios 6:19-20 (Peshita): \"¿No sabéis que vuestro cuerpo es Templo del Ruach\n  HaKodesh, que está en vosotros, el que tenéis de Elohim, y que no sois\n  vuestros? Porque fuisteis comprados por un precio; glorificad, pues, a\n  Elohim en vuestro cuerpo.\"\n\n  \n \n \n  \n  Aplicación\n  de Janucá:\n\n  \n  \n  La\n  rededicación final es la dedicación personal del creyente. Hemos sido\n  comprados por la Sangre Preciosa del Mashíaj y somos llamados a ser el\n  Muro Kadosh que separa lo santo de lo profano, viviendo en obediencia\n  a la Torá en Yeshúa con gozo.\n\n  \n  \n  \n😡\nLa Molestia de los Pueblos en Janucá y su Conexión con el Mashíaj\nLa reacción hostil de los pueblos vecinos tras\nla rededicación del Altar por los Macabeos (Janucá) es un elemento crucial que\nrevela una verdad profética: la santidad y el compromiso exclusivo con יְהוָה\nsiempre generan confrontación con las naciones\nque abrazan el paganismo. Esta \"molestia\" prefigura la oposición que\nenfrentará Yeshúa HaMashíaj y Su Reino.\nI. La Molestia Histórica: El Libro\nde Macabeos\nEl libro de 1 Macabeos narra explícitamente la\nira de las naciones circundantes, quienes vieron la rededicación del Altar\nno solo como una victoria militar, sino como una afirmación de la separación\nde Israel y la superioridad del Pacto de יְהוָה\nsobre sus dioses.\nA. La Reacción de los Gentiles\n\n 1\n     Macabeos 5:1-2: El texto describe cómo las\n     naciones gentiles, al enterarse de que el Altar había sido reconstruido y\n     el Santuario rededicado, se encolerizaron en extremo. \"Y sucedió que, cuando\n     las naciones de alrededor oyeron que el altar había sido reedificado y el\n     santuario restaurado a su estado anterior, se encolerizaron en extremo.\"\n\n La\n     Causa de la Molestia: La molestia no era\n     simplemente por la pérdida de territorio. Era la afrenta religiosa:\n     la purificación del Templo significaba la negación y el juicio de sus\n     dioses (Zeus, y las deidades helenistas) que Antíoco había impuesto. La\n     luz de Janucá, la luz de יְהוָה,\n     expuso la oscuridad de su idolatría.\nB. La Consecuencia\nEsta molestia condujo a una nueva ola de\nataques y persecuciones contra las comunidades judías en los territorios\nvecinos. La separación y la dedicación a יְהוָה\nsiempre provocan la enemistad del mundo que prefiere las tinieblas.\n\n\nII. La Conexión Profética: El\nRechazo a la Luz (Tanaj)\nLa hostilidad de las naciones al Altar\nrededicado es un tema recurrente en el Tanaj, que profetiza la oposición final\nal Mesías.\nEl Profeta: La Adversidad al Siervo\nFiel\nLos profetas anticiparon que el Siervo de יְהוָה\ny Su pueblo sufrirían el rechazo y la enemistad del mundo por causa de la\njusticia y la verdad.\n\n Isaías\n     49:7 (Profeta Isaías): \"Así dice יְהוָה,\n     el Redentor de Yisra'el, el Kadosh suyo, al que es menospreciado del\n     hombre, al abominado de las naciones, al siervo de los\n     gobernantes.\"\n\n \n  Estudio:\n      El odio que se manifestó contra los Macabeos por su dedicación a la Ley\n      es un anticipo del odio dirigido al Siervo de יְהוָה.\n      La dedicación al Altísimo siempre conlleva ser \"abominado de las\n      naciones\" cuyo sistema está en contra de la voluntad divina.\n\n \n\n\nIII. El Cumplimiento en el Mashíaj\nYeshúa (Brit Hadashah)\nLa molestia de las naciones en Janucá encuentra\nsu cumplimiento más profundo en la oposición que Yeshúa enfrentó y en la\nque Su pueblo enfrentará hasta Su regreso.\nA. Yeshúa: El Blanco de la Molestia\nYeshúa mismo se convierte en la piedra de\ntropiezo que provoca la hostilidad, precisamente en el contexto de la\nFiesta de la Dedicación (Janucá).\n\n Juan\n     10:31 (Peshita): \"Los Yahudim tomaron\n     piedras otra vez para apedrearlo.\" (Esto ocurre inmediatamente\n     después de que Yeshúa declara \"Yo y el Padre somos Uno\" en la\n     Fiesta de la Dedicación).\n\n \n  Conexión\n      con Janucá: La rededicación del Altar\n      fue un acto de Guerra Espiritual. La declaración de Yeshúa de ser MarYah\n      (el mismo Adonai), en ese mismo contexto, fue el acto de dedicación más\n      provocador. Los líderes religiosos, al igual que los gentiles de 1\n      Macabeos, se llenaron de ira ante la afirmación de Su soberanía y\n      Su Luz, la cual amenazaba su propio sistema.\n\n \nB. Los Creyentes: Los Rededicados\nPerseguidos\nEl Templo Viviente (el creyente) y Su\ndedicación al Mashíaj provocan la misma \"molestia\" en el mundo.\n\n Juan\n     15:18-19 (Peshita): \"Si el mundo os\n     aborrece, sabed que a Mí Me aborreció primero antes que a\n     vosotros... Si fuerais del mundo, el mundo amaría lo suyo; pero porque no\n     sois del mundo, sino que Yo os escogí del mundo, por eso el mundo os\n     aborrece.\"\n\n \n  Aplicación\n      a la Dedicación: El acto de apartarse\n      (ser Kadosh) y dedicarse a Yeshúa a través de Su sangre es la Rededicación\n      Espiritual que irrita al sistema mundial. Así como los Macabeos se\n      negaron a asimilar la cultura griega, los creyentes deben negarse a\n      asimilar el espíritu de este mundo. La molestia de los pueblos en Janucá\n      es el presagio de que la lucha por la pureza y la dedicación\n      continuará hasta el establecimiento final del Reino de Yeshúa.\n\n \nLa historia de Janucá es, por lo tanto, una\nenseñanza profética de que la dedicación absoluta a יְהוָה\ny Su Mashíaj conduce a la oposición, pero esta oposición valida nuestra\nposición en el Rey de la Tribu de Yehudáh.\n\n \n🙏\nOración de Dedicación del Altar (Basada en Janucá y Yeshúa HaMashíaj)\nEsta oración se centra en el principio de la dedicación\ny purificación del Altar, trasladando su significado físico (el Templo de\nJerusalén) a la dedicación espiritual de nuestro corazón como el Templo\ny Altar personal a יְהוָה, que es posible\nsolo a través de Yeshúa HaMashíaj.\n\n\nBaruj Atah יְהוָה\n(Bendito eres Tú, יְהוָה).\nAdonai, Rey del Universo,\nte damos gracias y te alabamos en este tiempo de Janucá, la Fiesta de la\nDedicación. Recordamos la grandeza de Tu mano no solo en la victoria sobre\nnuestros enemigos, sino en el milagro mayor: la restauración de Tu servicio\ny la purificación del Altar.\nAsí como instruiste a Moshé a consagrar el\nprimer Altar en el desierto, y como concediste la fuerza a Judá Macabeo para\nrededicar el Altar profanado, Te pedimos:\n1. Dedica Nuestro Altar Interior:\nPurifica nuestro corazón, Adonai, que es el Altar de Tu presencia, el\nTemplo de Tu Ruach HaKodesh. Reconocemos las \"profanaciones\"\nque hemos permitido: los ídolos de este mundo, las tradiciones de hombres que\nanulan Tu Torá, y los altares paganos que hemos erigido en nuestra mente y en\nnuestras acciones.\n\n Líbranos\n     de toda influencia helenista, de la asimilación que busca diluir Tu\n     Palabra.\n\n Restáuranos,\n     como dice Tu Torá: \"Siete días harás expiación por el altar y lo\n     santificarás; y será un altar santísimo\" (Éxodo 29:37).\n\n Que\n     cada pensamiento y cada acción sean un sacrificio aceptable, encendido por\n     el fuego de Tu amor y Tu Ley.\n2. Proclama a Yeshúa, Nuestro Sumo\nSacerdote y Altar: Sabemos que la verdadera y eterna\ndedicación se cumplió en Tu Hijo, Yeshúa HaMashíaj. Él es el Templo\nde Su Cuerpo que fue destruido y levantado en tres días, y Él es el Altar\ndefinitivo del que se habla en el Brit Hadashah (Hebreos 13:10).\n\n Que\n     nuestra vida sea un reflejo de Su dedicación, libre de mancha, sin mácula.\n\n Te\n     damos gracias, יְהוָה,\n     porque en Yeshúa hallamos la Expiación perfecta, la purificación\n     total que el Altar de bronce solo simbolizaba.\n3. Sé la Luz que Permanece (La\nMenoráh): Concede que la luz de Tu Torá y de Tu Hijo nunca\nse apague en nuestro entendimiento. Que la lámpara de la fe y la obediencia\narda constantemente, no por fuerza humana, sino por el aceite de Tu Ruach\nHaKodesh.\n\n Haz\n     de nosotros luz para las naciones, para que el mundo sepa que Tú, יְהוָה,\n     eres el único Elohim, y que Yeshúa HaMashíaj es Tu enviado, el\n     cumplimiento de toda profecía.\nRededicamos nuestras vidas, nuestros hogares y\nnuestros ministerios a Tu Nombre Kadosh, יְהוָה,\nen obediencia a Tu Torá, y por la autoridad de nuestro Mashíaj.\nBaruj Atah יְהוָה,\nMekadesh HaAm Yisra'el (Bendito eres Tú, יְהוָה,\nque Santificas al Pueblo de Israel).\nB'shem Yeshúa HaMashíaj, Amén.\n\n\n\nYeshúa la Toraviviente | todos los recursos kedoshim para tu crecimiento en el mashiaj Judio Adonai Yeshúa Hamashiaj: \nhttps://ia-interactiva.vercel.app/"
+            }
+        ];
+
+        function compartirEnFacebook(index) {
+            const estudio = estudios[index];
+            const texto = `${estudio.titulo}\n\n${estudio.contenido}\n\n#Januka #YeshuaLaToraViviente`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        function compartirEnInstagram(index) {
+            const estudio = estudios[index];
+            mostrarToast('Para Instagram, copia el texto y compártelo manualmente en la app');
+            copiarTexto(index);
+        }
+
+        function compartirEnTikTok(index) {
+            const estudio = estudios[index];
+            mostrarToast('Para TikTok, copia el texto y compártelo manualmente en la app');
+            copiarTexto(index);
+        }
+
+        function compartirEnWhatsApp(index) {
+            const estudio = estudios[index];
+            const texto = `*${estudio.titulo}*\n\n${estudio.contenido}\n\n_Januka - Yeshúa la Torá Viviente_`;
+            const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        function compartirEnTelegram(index) {
+            const estudio = estudios[index];
+            const texto = `${estudio.titulo}\n\n${estudio.contenido}\n\nJanuka - Yeshúa la Torá Viviente`;
+            const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        function copiarTexto(index) {
+            const estudio = estudios[index];
+            const texto = `${estudio.titulo}\n\n${estudio.contenido}\n\nJanuka - Yeshúa la Torá Viviente\nMinisterio Judío Mesiánico`;
+            navigator.clipboard.writeText(texto).then(() => {
+                mostrarToast('¡Texto copiado al portapapeles!');
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+            });
+        }
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function crearTarjetasEstudios() {
+            const container = document.getElementById('studiesContainer');
+            
+            estudios.forEach((estudio, index) => {
+                const card = document.createElement('div');
+                card.className = 'study-card';
+                
+                card.innerHTML = `
+                    <div class="study-header" onclick="toggleEstudio(${index})">
+                        <div class="study-number">${index + 1}</div>
+                        <div class="study-title">${estudio.titulo}</div>
+                        <i class="fas fa-chevron-down toggle-arrow" id="arrow-${index}"></i>
+                    </div>
+                    <div class="study-content" id="content-${index}">${estudio.contenido}</div>
+                    <button class="collapse-btn" id="collapse-${index}" onclick="toggleEstudio(${index})">
+                        <i class="fas fa-chevron-up"></i> Contraer
+                    </button>
+                    <div class="share-buttons" id="buttons-${index}">
+                        <button class="share-btn btn-facebook" onclick="compartirEnFacebook(${index})">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                        <button class="share-btn btn-instagram" onclick="compartirEnInstagram(${index})">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </button>
+                        <button class="share-btn btn-tiktok" onclick="compartirEnTikTok(${index})">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </button>
+                        <button class="share-btn btn-whatsapp" onclick="compartirEnWhatsApp(${index})">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="share-btn btn-telegram" onclick="compartirEnTelegram(${index})">
+                            <i class="fab fa-telegram-plane"></i> Telegram
+                        </button>
+                        <button class="share-btn btn-copy" onclick="copiarTexto(${index})">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function toggleEstudio(index) {
+            const content = document.getElementById(`content-${index}`);
+            const buttons = document.getElementById(`buttons-${index}`);
+            const collapse = document.getElementById(`collapse-${index}`);
+            const arrow = document.getElementById(`arrow-${index}`);
+            
+            content.classList.toggle('expanded');
+            buttons.classList.toggle('expanded');
+            collapse.classList.toggle('expanded');
+            arrow.classList.toggle('expanded');
+        }
+
+        crearTarjetasEstudios();
+    </script>
+</body>
+</html>
