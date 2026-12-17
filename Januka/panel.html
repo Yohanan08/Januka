@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de estudios</title>
+<meta name="theme-color" content="#0038b8">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header><div class="barra"><div class="fila"><strong>Panel de estudios de Januká</strong><a class="boton" href="./">Ver la página</a></div></div></header>
+<main id="contenido" class="ancho panel">
+<p class="error" id="error" role="alert" hidden></p>
+
+<form id="entrada" hidden>
+<h1>Entrar al panel</h1>
+<label for="clave">Su clave</label>
+<input type="password" id="clave" autocomplete="current-password" required>
+<p><button class="boton" type="submit">Entrar</button></p>
+</form>
+
+<section id="inicio" hidden>
+<h1>Sus estudios</h1>
+<div class="botones">
+<button class="boton" type="button" id="nuevo">Subir estudio nuevo</button>
+<button class="boton claro" type="button" id="copia">Descargar copia de todos</button>
+<button class="boton claro" type="button" id="salir">Salir</button>
+</div>
+<ol class="filas" id="filas"></ol>
+</section>
+
+<form id="editor" hidden>
+<h1 id="etitulo">Subir estudio nuevo</h1>
+<label for="titulo">Título del estudio</label>
+<input type="text" id="titulo" maxlength="200" required>
+<label for="archivo">Traer el estudio desde un archivo</label>
+<p class="ayuda">Word (.docx), texto (.txt) o página (.html). También puede pegarlo en el cuadro de abajo.</p>
+<input type="file" id="archivo" accept=".docx,.txt,.md,.html,.htm">
+<label for="contenido-estudio">Texto del estudio</label>
+<div class="botones" id="herramientas">
+<button class="boton claro" type="button" data-pone="## ">Título</button>
+<button class="boton claro" type="button" data-pone="### ">Subtítulo</button>
+<button class="boton claro" type="button" data-pone="> ">Cita de la Palabra</button>
+<button class="boton claro" type="button" data-pone="- ">Punto de lista</button>
+<button class="boton claro" type="button" data-negrita>Negrita</button>
+</div>
+<p class="ayuda">Deje una línea en blanco entre cada párrafo. Para poner un título, ubíquese en la línea y toque el botón.</p>
+<textarea id="contenido-estudio" required></textarea>
+<div class="botones" style="margin-top:1rem">
+<button class="boton" type="submit" id="publicar">Publicar estudio</button>
+<button class="boton claro" type="button" id="cancelar">Cancelar</button>
+</div>
+<h2>Así lo verán los hermanos</h2>
+<div class="vista cuerpo" id="vista"></div>
+</form>
+</main>
+<script src="js/mammoth.browser.min.js" defer></script>
+<script type="module" src="js/panel.js"></script>
+</body>
+</html>

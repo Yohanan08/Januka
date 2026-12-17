@@ -1,0 +1,108 @@
+@font-face{font-family:"Frank Ruhl Libre";src:url(../fuentes/frank-ruhl-libre-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Frank Ruhl Libre";src:url(../fuentes/frank-ruhl-libre-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--azul:#0038b8;--noche:#001f66;--tinta:#0b1b3f;--cielo:#e6eeff;--llama:#4f8dff;--blanco:#fff;
+ --titulo:"Frank Ruhl Libre",Georgia,serif;--texto:"Atkinson Hyperlegible",Verdana,sans-serif;--zoom:1}
+*{box-sizing:border-box}
+/* Letra base grande: 24px en computador, 22px en celular. Todo crece con ella. */
+html{font-size:calc(24px*var(--zoom));-webkit-text-size-adjust:100%}
+@media(max-width:700px){html{font-size:calc(22px*var(--zoom))}}
+body{margin:0;background:var(--blanco);color:var(--tinta);font-family:var(--texto);line-height:1.65;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--titulo);color:var(--azul);line-height:1.2;text-wrap:balance}
+a{color:var(--azul)}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--llama);outline-offset:3px}
+.he{font-family:var(--titulo);font-size:1.12em;font-weight:500}
+.ancho{width:min(100% - 2rem,38rem);margin-inline:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:.35rem 1.1rem;border:3px solid var(--azul);border-radius:.4rem;background:var(--azul);color:#fff;font:700 1rem/1.2 var(--texto);text-decoration:none;cursor:pointer;text-align:center}
+.boton:hover{background:var(--noche);border-color:var(--noche)}
+.boton.claro{background:#fff;color:var(--azul)}
+.boton.claro:hover{background:var(--cielo)}
+.boton:disabled{opacity:.55;cursor:default}
+
+/* Portada: la bandera */
+.bandera{text-align:center;padding-block:1.4rem 1.5rem}
+.bandera::before,.bandera::after{content:"";display:block;height:clamp(2rem,6vw,3.4rem);background:var(--azul)}
+.bandera .centro{padding:1.5rem 1rem 1.6rem}
+.menora{width:min(46vw,11rem);height:auto;color:var(--azul)}
+.llama{fill:var(--llama);transform-box:fill-box;transform-origin:50% 100%;animation:encender .7s both;animation-delay:calc(var(--n)*.16s + .2s)}
+@keyframes encender{from{transform:scale(0)}70%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.llama{animation:none}}
+.bandera h1{font-size:min(17vw,4rem);font-weight:800;margin:.3rem 0 .1rem;line-height:1}
+.bandera p{margin:.3rem 0}
+.reloj{margin-top:1.3rem}
+.reloj strong{display:block;font-family:var(--titulo);font-weight:700;font-size:min(10.5vw,4.4rem);line-height:1.1;color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reloj .fecha{display:block}
+.letra{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-block:.4rem 2rem}
+.letra .boton{min-width:3.2rem}
+
+/* Lista: cada estudio es una franja aparte */
+.lista{list-style:none;margin:0 auto 3.5rem;padding:0;display:grid;gap:1.6rem}
+.lista a{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.3rem .4rem;border-block:.35rem solid var(--azul);text-decoration:none;color:var(--tinta)}
+.lista a:hover{background:var(--cielo)}
+.lista .num{font:800 2.4rem/1 var(--titulo);color:var(--azul);text-align:center;font-variant-numeric:lining-nums}
+.lista h3{margin:0;font-size:min(1.3rem,7.2vw);font-weight:700;color:var(--tinta)}
+@media(max-width:700px){.lista a{grid-template-columns:auto minmax(0,1fr);gap:.7rem .8rem;align-items:start}.lista .num{font-size:2rem}.lista .boton{grid-column:1/-1}}
+.seccion{font-size:min(1.8rem,8.4vw);margin:1rem 0 1.2rem;text-align:center}
+
+/* Página de un estudio */
+.barra{background:var(--azul);color:#fff}
+.barra .fila{width:min(100% - 2rem,52rem);margin:auto;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;justify-content:space-between;padding-block:.7rem}
+.barra .boton{border-color:#fff;background:#fff;color:var(--azul)}
+.barra .boton:hover{background:var(--cielo)}
+.barra .hora{font-variant-numeric:tabular-nums}
+.barra .hora strong{white-space:nowrap}
+.barra .letra{margin:0}
+.franja{height:.9rem;background:var(--azul);margin-top:.7rem}
+.estudio h1{font-size:min(2.5rem,8.4vw);font-weight:800;margin:2rem 0 1.6rem}
+.cuerpo h2{font-size:min(1.5rem,7.8vw);font-weight:750;margin:2.6rem 0 .8rem;padding-top:1.1rem;border-top:.2rem solid var(--azul)}
+.cuerpo h3{font-size:min(1.25rem,7.2vw);font-weight:700;margin:1.9rem 0 .6rem;color:var(--noche)}
+.cuerpo p{margin:0 0 1.15rem}
+.cuerpo blockquote{margin:1.2rem 0 1.5rem;padding:1.1rem 1.2rem;background:var(--cielo);border-radius:.4rem}
+.cuerpo blockquote strong{color:var(--azul)}
+.cuerpo ul{margin:0 0 1.2rem;padding-left:1.4rem}
+.cuerpo li{margin-bottom:.8rem}
+.cuerpo li::marker{color:var(--azul)}
+.cuerpo .numerado{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem}
+.cuerpo .numerado b{font-family:var(--titulo);color:var(--azul);font-weight:800;font-size:1.15em;line-height:1.45}
+.cuerpo hr{border:0;border-top:.2rem solid var(--azul);margin:2rem 0}
+.compartir{margin-top:3rem;padding-top:1.4rem;border-top:.35rem solid var(--azul)}
+.compartir h2,.seguir h2{font-size:1.4rem;margin:0 0 1rem}
+.botones{display:flex;flex-wrap:wrap;gap:.8rem}
+.seguir{margin:3rem auto;display:grid;gap:1rem}
+.seguir a{display:block;padding:1rem 1.1rem;border:3px solid var(--azul);border-radius:.4rem;text-decoration:none;font-weight:700;line-height:1.35}
+.seguir a:hover{background:var(--cielo)}
+.seguir span{display:block;font-weight:400;color:var(--tinta)}
+.pie{background:var(--azul);color:#fff;padding:2.4rem 0 2.6rem;text-align:center}
+.pie a{color:#fff}
+.pie blockquote{margin:0 0 1.4rem;font-family:var(--titulo);font-size:1.25rem;line-height:1.5}
+.pie cite{display:block;font-style:normal;font-family:var(--texto);font-size:1rem;margin-top:.6rem}
+.pie p{margin:.5rem 0}
+.aviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);background:var(--noche);color:#fff;border-radius:.4rem;padding:.8rem 1.2rem;font-weight:700;z-index:9}
+.mensaje{padding:1rem 1.2rem;background:var(--cielo);border-radius:.4rem}
+@media print{.barra,.franja,.compartir,.seguir,.pie{display:none}html{font-size:15pt}}
+
+/* Panel privado */
+.panel{font-size:.82rem;padding-block:1.4rem 4rem;width:min(100% - 2rem,44rem)}
+.panel h1{font-size:1.7rem}.panel h2{font-size:1.3rem}
+.panel .boton{font-size:.82rem;min-height:2.1rem;padding:.3rem .8rem}
+.panel label{display:block;font-weight:700;margin:1.2rem 0 .35rem}
+.panel input[type=text],.panel input[type=password],.panel textarea{width:100%;padding:.6rem .7rem;border:3px solid var(--azul);border-radius:.4rem;font:400 .9rem/1.5 var(--texto);color:var(--tinta);background:#fff}
+.panel textarea{min-height:18rem;resize:vertical}
+.panel input[type=file]{font:inherit;max-width:100%}
+.panel .ayuda{margin:.2rem 0 .6rem}
+.panel .filas{list-style:none;padding:0;margin:1.2rem 0}
+.panel .filas li{padding:1rem 0;border-top:3px solid var(--azul)}
+.panel .filas strong{display:block;margin-bottom:.6rem;font-size:.95rem}
+.vista{border:3px solid var(--azul);border-radius:.4rem;padding:.4rem 1.2rem 1rem;font-size:1rem}
+.vista h2{font-size:1.5rem}
+.error{background:#fff;border:3px solid #b00020;color:#8a0019;border-radius:.4rem;padding:.8rem 1rem;font-weight:700}
+
+/* La barra no crece con la letra, para dejarle el espacio al estudio */
+.barra{font-size:20px}
+.barra .boton{font-size:20px;min-height:48px;padding:6px 18px}
+.barra .letra{flex-wrap:nowrap;gap:10px}
+.barra .letra .boton{min-width:56px;padding-inline:10px}
+.barra .fila{gap:10px 24px;padding-block:14px}
+.franja{height:18px;margin-top:14px}
