@@ -10,7 +10,7 @@ export async function GET(request) {
       if (!esAdmin(request)) return responder({ error: 'Entre con su clave.' }, 401);
       return responder((await leerActual()).lista);
     }
-    return responder(await leerPublico(), 200, { 'Cache-Control': 'public, max-age=0, s-maxage=300' });
+    return responder(await leerPublico(), 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' });
   } catch (e) {
     console.error(e);
     return responder({ error: 'No se pudieron leer los estudios guardados. En Vercel, revise que el almacén Blob sea Private y esté conectado a este proyecto.' }, 503);

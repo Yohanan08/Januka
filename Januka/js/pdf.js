@@ -72,6 +72,8 @@ export async function descargarPdf(e) {
   const { vfs, fuentes } = await preparar();
   const caja = new DOMParser().parseFromString(aHtml(e.contenido), 'text/html').body;
   const cabeza = new DOMParser().parseFromString(aHtml(`## ${e.titulo}`), 'text/html').querySelector('h2');
+  // Si el estudio ya trae la despedida, no se repite
+  const yaFirmado = /compa[ñn]ero de labores en Adonai/i.test(e.contenido.normalize('NFC').slice(-800));
   const doc = {
     pageSize: 'LETTER', pageMargins: [58, 62, 58, 62],
     info: { title: e.titulo, author: 'Yeshúa la Torá Viviente' },
@@ -82,10 +84,10 @@ export async function descargarPdf(e) {
       { text: 'Yeshúa la Torá Viviente, Ministerio Judío Mesiánico', fontSize: 12, margin: [0, 0, 0, 8] },
       titulo(cabeza, { fontSize: 27, margin: [0, 0, 0, 16] }),
       ...juntar([...caja.children]),
-      { unbreakable: true, margin: [0, 18, 0, 0], stack: [
+      ...(yaFirmado ? [] : [{ unbreakable: true, margin: [0, 18, 0, 0], stack: [
         { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 496, y2: 0, lineWidth: 3, lineColor: AZUL }], margin: [0, 0, 0, 10] },
         { text: 'Yohanan ben Israel compañero de labores en Adonai Yeshúa Melej Hamashiaj', bold: true },
-        { text: 'https://biblioteca-mesianica.vercel.app/', link: 'https://biblioteca-mesianica.vercel.app/', color: AZUL }] },
+        { text: 'https://biblioteca-mesianica.vercel.app/', link: 'https://biblioteca-mesianica.vercel.app/', color: AZUL }] }]),
     ],
   };
   const blob = await new Promise((ok, mal) => { try { window.pdfMake.createPdf(doc, null, fuentes, vfs).getBlob(ok); } catch (x) { mal(x); } });

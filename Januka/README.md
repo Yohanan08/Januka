@@ -12,7 +12,7 @@ Sitio de los estudios de Januká, con panel privado para subirlos.
 ## Subir un estudio
 
 Abra `su-sitio.vercel.app/panel.html`, escriba su clave y toque **Subir estudio nuevo**.
-Se puede traer un Word (.docx), un .txt o un .html, o pegar el texto. Los cambios se ven en la página en unos 5 minutos.
+Se puede traer un Word (.docx), un .txt o un .html, o pegar el texto. Los cambios se ven en la página en 1 o 2 minutos.
 
 Los hermanos no ven ningún enlace al panel. Aunque alguien encuentre la dirección, no puede cambiar nada sin la clave.
 

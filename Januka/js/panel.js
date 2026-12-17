@@ -112,7 +112,7 @@ $('editor').onsubmit = async ev => {
   try {
     estudios = await pedir('/api/estudios', 'POST', { accion: 'guardar', id: editando, titulo: $('titulo').value, contenido: area.value });
     pintar(); ver('inicio');
-    aviso(era ? 'Cambios guardados. Se verán en la página en unos 5 minutos.' : 'Estudio publicado. Se verá en la página en unos 5 minutos.');
+    aviso(era ? 'Cambios guardados. Se verán en la página en 1 o 2 minutos.' : 'Estudio publicado. Se verá en la página en 1 o 2 minutos.');
   } catch (e) { manejar(e); }
   b.disabled = false; b.textContent = n;
 };
