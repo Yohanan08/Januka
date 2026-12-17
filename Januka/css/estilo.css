@@ -56,6 +56,7 @@ a{color:var(--azul)}
 .barra .letra{margin:0}
 .franja{height:.9rem;background:var(--azul);margin-top:.7rem}
 .estudio h1{font-size:min(2.5rem,8.4vw);font-weight:800;margin:2rem 0 1.6rem}
+.bajar{margin:0 0 1.6rem}
 .cuerpo h2{font-size:min(1.5rem,7.8vw);font-weight:750;margin:2.6rem 0 .8rem;padding-top:1.1rem;border-top:.2rem solid var(--azul)}
 .cuerpo h3{font-size:min(1.25rem,7.2vw);font-weight:700;margin:1.9rem 0 .6rem;color:var(--noche)}
 .cuerpo p{margin:0 0 1.15rem}
@@ -81,7 +82,7 @@ a{color:var(--azul)}
 .pie p{margin:.5rem 0}
 .aviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);background:var(--noche);color:#fff;border-radius:.4rem;padding:.8rem 1.2rem;font-weight:700;z-index:9}
 .mensaje{padding:1rem 1.2rem;background:var(--cielo);border-radius:.4rem}
-@media print{.barra,.franja,.compartir,.seguir,.pie{display:none}html{font-size:15pt}}
+@media print{.bajar,.barra,.franja,.compartir,.seguir,.pie{display:none}html{font-size:15pt}}
 
 /* Panel privado */
 .panel{font-size:.82rem;padding-block:1.4rem 4rem;width:min(100% - 2rem,44rem)}

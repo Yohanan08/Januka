@@ -22,6 +22,15 @@ try {
     const copiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); aviso(ok); } catch { aviso('No se pudo copiar en este navegador.'); } };
     $('enlace').onclick = () => copiar(url, 'Enlace copiado');
     $('texto').onclick = () => copiar(`${e.titulo}\n\n${aTexto(e.contenido)}\n\nJanuká - Yeshúa la Torá Viviente\n${url}`, 'Texto copiado. Ya lo puede pegar.');
+    document.querySelectorAll('[data-pdf]').forEach(b => {
+      b.onclick = async () => {
+        const n = b.textContent; b.disabled = true; b.textContent = 'Preparando el PDF…';
+        try { const { descargarPdf } = await import('./pdf.js'); await descargarPdf(e); aviso('PDF descargado. Búsquelo en sus descargas.'); }
+        catch (x) { console.error(x); aviso('No se pudo crear el PDF. Revise su conexión e intente de nuevo.'); }
+        b.disabled = false; b.textContent = n;
+      };
+    });
+    $('bajar').hidden = false;
     $('compartir').hidden = false;
     const vecino = (n, t) => {
       if (!lista[n]) return;

@@ -14,7 +14,7 @@ export function aHtml(texto) {
   let lista = [];
   const cerrar = () => { if (lista.length) partes.push(`<ul>${lista.join('')}</ul>`); lista = []; };
   // Un título, cita o punto empieza bloque nuevo aunque no tenga línea en blanco antes
-  const bloques = String(texto).replace(/\r/g, '').replace(/\n(?=(#{2,3}|>|-|\d{1,2}\.) )/g, '\n\n').replace(/^(#{2,3} .*)\n(?!\n)/gm, '$1\n\n').split(/\n\s*\n/);
+  const bloques = String(texto).replace(/\r/g, '').replace(/\u0648/g, '\u05D5').replace(/\n(?=(#{2,3}|>|-|\d{1,2}\.) )/g, '\n\n').replace(/^(#{2,3} .*)\n(?!\n)/gm, '$1\n\n').split(/\n\s*\n/);
   for (const bruto of bloques) {
     const b = bruto.trim();
     if (!b) continue;
@@ -33,7 +33,7 @@ export function aHtml(texto) {
   return partes.join('\n');
 }
 
-export const aTexto = t => String(t).replace(/^#{2,3} /gm, '').replace(/^> /gm, '').replace(/^- /gm, '• ').replace(/\*\*/g, '');
+export const aTexto = t => String(t).replace(/\u0648/g, '\u05D5').replace(/^#{2,3} /gm, '').replace(/^> /gm, '').replace(/^- /gm, '• ').replace(/\*\*/g, '');
 
 // Texto corrido pegado o de un archivo .txt
 export function desdeTexto(t) {
